@@ -1,0 +1,12 @@
+[samfaipath] build FASTA index...
+[M::mm_idx_gen::5.692*1.40] collected minimizers
+[M::mm_idx_gen::6.003*2.02] sorted minimizers
+[M::main::6.008*2.02] loaded/built the index for 23170 target sequence(s)
+[M::mm_mapopt_update::6.571*1.94] mid_occ = 42
+[M::mm_idx_stat] kmer size: 17; skip: 10; is_hpc: 0; #seq: 23170
+[M::mm_idx_stat::6.851*1.90] distinct minimizers: 22629221 (90.65% are singletons); average occurrences: 1.186; average spacing: 5.502; total length: 147663836
+[M::worker_pipeline::335.503*12.30] mapped 1811177 sequences
+[M::main] Version: 2.24-r1155-dirty
+[M::main] CMD: flye-minimap2 -x map-ont -t 32 -k 17 -a -p 0.5 -N 10 --sam-hit-only -L -K 5G -z 1000 -Q --secondary-seq -I 64G /home/jc947409/bbd-metagenome/bbd/00-assembly/draft_assembly.fasta /home/jc947409/bbd-metagenome/bbd_0.1.fastq.gz
+[M::main] Real time: 335.936 sec; CPU: 4127.720 sec; Peak RSS: 8.342 GB
+[bam_sort_core] merging from 0 files and 4 in-memory blocks...

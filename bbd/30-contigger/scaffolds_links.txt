@@ -1,0 +1,7 @@
+contig_43	+	contig_1362	+
+contig_43	-	contig_7656	+
+contig_151	-	contig_172	+
+contig_168	-	contig_171	+
+contig_168	+	contig_177	-
+contig_442	-	contig_621	+
+contig_1865	+	contig_8053	-

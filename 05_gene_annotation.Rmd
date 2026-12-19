@@ -1,6 +1,6 @@
 ---
 title: "BBD Metagenome: Gene Annotation"
-author: "Your Name"
+author: "Ernie Tham"
 date: "`r Sys.Date()`"
 output:
   github_document:
@@ -23,3 +23,49 @@ bash chunk. R chunks run from the top of the repository.
 -->
 
 Gene prediction and annotation of the most complete bins with Prokka. Commands for this step were run in `prokka/`.
+
+
+**Changing working directory**
+```{bash}
+pwd #Checking current directory
+cd .. #Moving up a folder
+cd prokka #Setting working directory to prokka folder.
+pwd #Checking working directory changes
+```
+
+**Testing prokka for a single bin**
+```{bash}
+#Viewing list of bins
+cat ../checkm/bbd_topbins.txt
+
+#Testing metabat.3
+bin=metabat.3
+prokka --cpus 2 --outdir $bin --prefix $bin  ../metabat/bins_bbd/${bin}.fa
+
+#Viewing the output
+ls metabat.3
+#metabat.3.tsv is the file we need
+```
+
+**Creating a slurm script for prokka**
+```{bash}
+#!/bin/bash
+#SBATCH --time=90
+#SBATCH --cpus-per-task=2 --mem=2gb
+
+echo "Starting prokka in $(pwd) at $(date)"
+
+shopt -s expand_aliases
+alias prokka='apptainer run -B /pvol/:/pvol /pvol/data/sif/prokka.sif prokka'
+
+while read bin;do 
+  prokka --cpus 2 --outdir $bin --prefix $bin "../metabat/bins_bbd/${bin}.fa";
+done < ../checkm/bbd_topbins.txt
+
+echo "Finished prokka in $(pwd) at $(date)"
+```
+
+**Submitting the script**
+```{bash}
+sbatch run_prokka.sh
+```

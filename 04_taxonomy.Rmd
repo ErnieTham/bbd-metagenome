@@ -1,6 +1,6 @@
 ---
 title: "BBD Metagenome: Taxonomy"
-author: "Your Name"
+author: "Ernie Tham"
 date: "`r Sys.Date()`"
 output:
   github_document:
@@ -23,3 +23,60 @@ bash chunk. R chunks run from the top of the repository.
 -->
 
 Taxonomic classification of the most complete bins with GTDB-Tk. Commands for this step were run in `gtdbtk/`.
+
+
+**Changing working directory**
+```{bash}
+pwd #Checking current directory
+cd .. #Moving up a folder
+cd gtdbtk #Setting working directory to gtdbtk folder.
+pwd #Checking working directory changes
+```
+
+**Getting the while loop working**
+A programming structure that will repeatedly execute a set of commands as long as a specific condition remains true.
+```{bash}
+#Reads the text file and prints the bin name.
+while read bin;do echo $bin;done < ../checkm/bbd_topbins.txt
+
+#Reads bin names and converts them into a file path list
+while read bin;do echo "../metabat/bins_bbd/${bin}.fa";done < ../checkm/bbd_topbins.txt
+
+#Changing the function command to copy files instead of display file paths
+while read bin;do cp "../metabat/bins_bbd/${bin}.fa" genomes;done < ../checkm/bbd_topbins.txt
+
+#Checking output in genome folder
+ls genomes
+```
+
+**Creating a slurm script for gtdbtk**
+```{bash}
+#!/bin/bash
+#SBATCH --time=120
+#SBATCH --cpus-per-task=2 --mem=56gb
+
+echo "Starting gtdbtk in $(pwd) at $(date)"
+
+shopt -s expand_aliases
+alias gtdbtk='apptainer run -B /pvol:/pvol,/pvol/data/mg/gtdbtkdata/release207_v2/:/refdata /pvol/data/sif/gtdbtk.sif'
+
+gtdbtk classify_wf -x fa --cpus 2 --genome_dir genomes --out_dir out --skip_ani_screen
+
+echo "Finished gtdbtk in $(pwd) at $(date)"
+```
+
+**Submitting the script**
+```{bash}
+sbatch run_gtdbtk.sh
+```
+
+**Summarizing the file details**
+```{bash}
+ls -l out/gtdbtk.bac120.summary.tsv
+```
+
+**Copying summary into the gtdbtk folder**
+```{bash}
+cp out/gtdbtk.bac120.summary.tsv .
+#Everything inside "out" is ignored, but the .tsv file will be seen and saved the the repository.
+```

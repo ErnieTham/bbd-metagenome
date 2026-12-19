@@ -1,6 +1,6 @@
 ---
 title: "BBD Metagenome: Metabolic Pathways"
-author: "Your Name"
+author: "Ernie Tham"
 date: "`r Sys.Date()`"
 output:
   github_document:
@@ -23,3 +23,93 @@ bash chunk. R chunks run from the top of the repository.
 -->
 
 Metabolic pathways inferred from the Prokka annotations with MinPath. Commands for this step were run in `minpath/`.
+
+**Changing working directory**
+```{bash}
+pwd #Checking current directory
+cd .. #Moving up a folder
+cd minpath #Setting working directory to minpath folder.
+pwd #Checking working directory changes
+```
+
+**Inspecting the TSV file for inputs for minpath**
+```{bash}
+head ../prokka/metabat.3/metabat.3.tsv
+```
+
+**Preparing the TSV file as a minpath input**
+```{bash}
+#We need the unique ID for each gene (column 1) and its EC number (column 5).
+head ../prokka/metabat.3/metabat.3.tsv | awk -F '\t' '{print $1,$5}'
+#"-F '\t'" tells awk that our input is tab separated
+
+#Filtering out genes without an EC number
+head ../prokka/metabat.3/metabat.3.tsv | awk -F '\t' '$5{print $1,$5}'
+
+#Tab separated formatting and header line removal
+head ../prokka/metabat.3/metabat.3.tsv | awk -F '\t' '$5{OFS="\t";print $1,$5}' | grep -v '^locus'
+
+#Switch from first 10 lines to include all genes
+cat ../prokka/metabat.3/metabat.3.tsv | awk -F '\t' '$5{OFS="\t";print $1,$5}' | grep -v '^locus'
+```
+
+**Running minpath**
+```{bash}
+minpath -ec metabat.3.ec -report metabat.3.ec.report -details metabat.3.ec.details
+
+#Viewing output
+head metabat.3.ec.report 
+```
+
+**Preparing minpath inputs for all bins**
+```{bash}
+while read bin;do 
+  cat ../prokka/$bin/${bin}.tsv | awk -F '\t' '$5{printf("%s\t%s\n", $1,$5)}' | grep -v '^locus' > ${bin}.ec 
+done < ../checkm/bbd_topbins.txt
+```
+
+**Running minpath for all bins**
+```{bash}
+while read bin;do 
+  minpath -ec ${bin}.ec -report ${bin}.ec.report -details ${bin}.ec.details
+done < ../checkm/bbd_topbins.txt
+```
+
+**Searching for two pathways**
+```{bash}
+#photosynthesis light reactions (PWY-101)
+grep 'PWY-101' *.ec.report #Searching for the pathway across all bins
+
+  #contig_104, metabat 13,16,23,24.
+
+#Cross referencing with gtdbtk
+grep 'contig_104' ../gtdbtk/gtdbtk.bac120.summary.tsv
+grep 'metabat.13' ../gtdbtk/gtdbtk.bac120.summary.tsv
+grep 'metabat.16' ../gtdbtk/gtdbtk.bac120.summary.tsv
+grep 'metabat.23' ../gtdbtk/gtdbtk.bac120.summary.tsv
+grep 'metabat.24' ../gtdbtk/gtdbtk.bac120.summary.tsv
+
+#Questions:
+#How many bins contain at least one gene from this pathway?
+  #5 bins
+#Which bin has all of the genes (ie a complete pathway)?
+  #metabat.24 as it PWY-101 requires the presence of 4 gene families (fam0) and     this bin has 4 (fam-found) meaning its complete.
+#For which bins does minpath keep the pathway (minpath 1)?
+  #metabat 13, 16, and 24
+
+
+#superpathway of tetrathionate reduction (PWY-5360)
+grep 'PWY-5360' *.ec.report
+
+#Returns
+  #metabat.31
+grep 'metabat.31' ../gtdbtk/gtdbtk.bac120.summary.tsv
+
+#Questions:
+#How many bins contain the pathway PWY-5360?
+  #One bin
+#What order (in a taxonomic sense) do these bins belong to? Are they in the same family?
+  #d__Bacteria;p__Campylobacterota;c__Campylobacteria;o__Campylobacterales;f__Arco   bacteraceae;g__Halarcobacter;s__. This tells us that the Order: Campylobacterales, Family: Arcobacteraceae, Genus: Halarcobacter. Only 1 bin contains PWY-5360, unable to compare.
+#How strong is the evidence that these bins really have this pathway? Look at the fam-found and minpath columns.
+  #For this bin, fam0 = 3, fam-found = 1, minpath = 0 (not retained). Weak evidence as it only contains one of three genes associated with tetrathionate reduction.
+```

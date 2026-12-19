@@ -1,6 +1,6 @@
 ---
 title: "BBD Metagenome: Binning"
-author: "Your Name"
+author: "Ernie Tham"
 date: "`r Sys.Date()`"
 output:
   github_document:
@@ -23,3 +23,31 @@ bash chunk. R chunks run from the top of the repository.
 -->
 
 Binning of the assembled contigs into genomes with MetaBAT 2. Commands for this step were run in `metabat/`.
+
+
+
+**Changing working directory**
+```{bash}
+pwd #Checking current directory
+cd .. #Moving up a folder
+cd metabat #Setting working directory to metabat folder.
+pwd #Checking working directory changes
+```
+
+
+**Extracting depth information**
+```{bash}
+cat ../flye/bbd/assembly_info.txt  | grep -v '#' | awk '{OFS="\t";print $1,$3}' > depths_bbd.txt
+```
+
+
+**Reordering contigs based on depth**
+```{bash}
+cat depths_bbd.txt | awk '{print $1}' | xargs samtools faidx ../flye/bbd/assembly.fasta > assembly_bbd_ordered.fasta
+```
+
+
+**Running metabat**
+```{bash}
+metabat2 -i assembly_bbd_ordered.fasta -a depths_bbd.txt --cvExt -o bins_bbd/metabat --seed 5
+```

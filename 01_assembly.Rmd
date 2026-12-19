@@ -1,6 +1,6 @@
 ---
 title: "BBD Metagenome: Assembly"
-author: "Your Name"
+author: "Ernie Tham"
 date: "`r Sys.Date()`"
 output:
   github_document:
@@ -23,3 +23,49 @@ bash chunk. R chunks run from the top of the repository.
 -->
 
 Assembly of the BBD nanopore reads with Flye. Commands for this step were run in `flye/`.
+
+
+**Changing working directory**
+```{bash}
+pwd #Checking current directory
+cd ~/bbd-metagenome/flye #Setting working directory to flye folder.
+pwd #Checking working directory changes
+```
+
+**Creating a symbolic link**
+
+Allows for the file to be accessed and read from a different folder.
+```{bash}
+ln -s /pvol/data/metagenome_assembly/bbd_0.1.fastq.gz .
+```
+
+**Creating a slurm script for flye assembly**
+```{bash}
+#!/bin/bash
+#SBATCH --time=720
+#SBATCH --cpus-per-task=32 --mem=40gb
+
+echo "Starting flye bbd in $(pwd) at $(date)"
+
+flye --nano-hq bbd_0.1.fastq.gz --threads 32 --out-dir bbd --meta
+
+echo "Finished flye bbd in $(pwd) at $(date)"
+```
+
+**Submitting the script**
+```{bash}
+sbatch run_flye_bbd.sh
+
+#Checking progress
+squeue
+```
+
+**Checking flye assembly**
+```{bash}
+#Use the job number generated in the slurm file.
+sacct -j 544 --format=JobID,State,MaxRSS,Elapsed
+#The state column next to JobID should say it's completed.
+
+#Checking output file and details
+ls -l bbd/assembly.fasta
+```

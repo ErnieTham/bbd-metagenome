@@ -39,3 +39,4 @@ slurm-*.out
 *.gfa
 *.bam
 *.sam
+/bbd/20-repeat/read_alignment_dump
