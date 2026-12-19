@@ -31,16 +31,11 @@ If you add a step file, add a heading and a child chunk for it below.
 
 Functional analysis on which genes are prominent in the bacterial community of this disease. We are working with a subset of data obtained in 2023 by a JCU PhD student, Julia Hung. The data extraction and sequencing was achieved through an oxford nanopore MinION sequencer.
 
-https://jcu.primo.exlibrisgroup.com/discovery/openurl?institution=61ARL_JCU&vid=61ARL_JCU:JCU&volume=101&date=2025&aulast=Hung&issue=1&issn=0007-4977&rfr_id=info:sid%2FGoogle_Scholar&auinit=J&title=Bulletin%20of%20marine%20science.&atitle=Improved%20understanding%20of%20coral%20Black%20Band%20Disease%20(BBD)%20aetiology%20through%20characterizing%20host%20immune%20response%20to%20active%20lesions&sid=google
-
-https://enviromicro-journals.onlinelibrary.wiley.com/doi/pdf/10.1111/1462-2920.70219
-Julia Hung.
-
-https://www.nature.com/articles/srep40455
-Yui sato. good read
 
 Aim of analysis is to find out:
+
 1) Who is there, or what taxonomic groups of microbes are present?
+
 2) What can they do? (what genes do they have and what biochemical pathways do these support)
 
 
