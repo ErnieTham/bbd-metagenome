@@ -45,14 +45,16 @@ Aim of analysis is to find out:
 
 
 ## Background
-Polymicrobial coral disease
+The Black Band Disease (BBD) is a type of infectious coral disease that is caused by a bacterial community that's mostly comprised of cyanobacterium (Frias-Lopez et al., 2004). This dark microbial mat is one of the most virulent coral diseases (Sato et al., 2016), destroying large reef-building corals around the globe (Meyer et al., 2017). BBD spreads across the surface of the corals, causing polyp tissue necrosis and exposing the underlying calcium carbonate skeletons (Brilian Pribawastuti et al., 2024). The presence of sulfur-cycling and heterotrophic bacteria within the microbial community results in the formation of anoxic conditions, which kills coral tissue cells (Sato et al., 2017). With improvements in metagenome assembly,  we could distinguish the functional roles of each microbial type and their interactions within the bacterial community. In particular, the identification of sulfide sources-which gives BBD its virulent factor-would bring clarity to how the disease develops and which microbes drive it (Sato et al., 2017).
 
+## Results & Discussion
+The metagenome assembly consisted of 7,997 contigs, with a total assembly length of about 66.71 megabase pairs. The assembly yielded a result of 12,952 bp for N50, indicating high fragmention as 50% assembly length is approximately 33.36 million bp. As a result, the assembled sequence is distributed across many shorter contigs. The results from CheckM identifies 64 genome bins alongside a separately recovered contig_104 bin. Of these bins, it was found that only 3 had a completeness over 50%. They were contig_104, metabat.24, and metabat.23 with 97.62%, 70.52%, and 59.96% completeness respectively. Additionally, all bins demonstrated a relatively low level of contamination with < 2%. Given the assessment of the metagenome assembly, it demonstrates relatively good bin purity, is limited in terms of low genome recovery and high fragmentation.
 
-## Results
+With GTDB-Tk, the top 5 largest components of the assembly were contig_104, metabat.24, metabat.8, metabat.23, and metabat.16. These corresponded to Bacteroidota and Cyanobacteria. Despite metabat.8 being the 3rd largest in bin length, it was not included in the GTDB-Tk and Prokka analyses due to it having <15% completeness.
 
+Prokka was used to identify and annotate protein-coding genes for 14 analysed bins. A total of 19,216 protein-coding genes were identified with 4,986 (25.95%) of these genes being assigned an EC number. These annotations were then used by minpath to infer metabolic pathways within the BBD microbial community. Two pathways of interest were photosynthesis light reactions (PWY-101) and the superpathway of tetrathionate reduction (PWY-5360) and minpath was used to identify the potential metabolic pathways. For the photosynthesis light reaction pathways, 5 bins were listed but only metabat.24 had a complete pathway.  The tetrathionate reduction pathway was only detected in metabat.31 and had 1 of 3 asssociated gene families, so minpath didn't retain it as a predicted pathway.
 
-## Discussion
-
+The results show similarities to a study conducted Sato et al. (2017), with the dominant bacterial groups being Cyanobacteria and Bacteroidota. Both metabat.24 and metabat.16, which correspond to the photosynthetic cyanobacterium Roseofilum reptotaenium_A, were succesfully reconstructed in our assembly. However, they had lower completeness compared to Sato et al. (99.33%).  On the other hand, contig_104 which was correlated with Bacteroidota had a similar completeness to what was found in their study. While genome recovery differed across bacterial groups, the identification of these major bacterial groups across both studies reinforces their importance as key members of the BBD microbial community.  While metagenome assembly evidence reinforces Roseofilum reptotaenium_A as a key contributor to the photosynthesis pathway,  a further examination of the sulfate-reduction pathway is needed to identify which bins are associated with sulfide production.
 
 ## Processing log
 

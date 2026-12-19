@@ -11,7 +11,7 @@
 
 <meta name="author" content="Ernie Tham" />
 
-<meta name="date" content="2026-12-18" />
+<meta name="date" content="2026-12-19" />
 
 <title>The Metagenome of Black Band Disease</title>
 
@@ -1481,7 +1481,7 @@ border-radius: 0px;
 
 <h1 class="title toc-ignore">The Metagenome of Black Band Disease</h1>
 <h4 class="author">Ernie Tham</h4>
-<h4 class="date">2026-12-18</h4>
+<h4 class="date">2026-12-19</h4>
 
 </div>
 
@@ -1508,13 +1508,70 @@ groups of microbes are present? 2) What can they do? (what genes do they
 have and what biochemical pathways do these support)</p>
 <div id="background" class="section level2">
 <h2>Background</h2>
-<p>Polymicrobial coral disease</p>
+<p>The Black Band Disease (BBD) is a type of infectious coral disease
+that is caused by a bacterial community that’s mostly comprised of
+cyanobacterium (Frias-Lopez et al., 2004). This dark microbial mat is
+one of the most virulent coral diseases (Sato et al., 2016), destroying
+large reef-building corals around the globe (Meyer et al., 2017). BBD
+spreads across the surface of the corals, causing polyp tissue necrosis
+and exposing the underlying calcium carbonate skeletons (Brilian
+Pribawastuti et al., 2024). The presence of sulfur-cycling and
+heterotrophic bacteria within the microbial community results in the
+formation of anoxic conditions, which kills coral tissue cells (Sato et
+al., 2017). With improvements in metagenome assembly, we could
+distinguish the functional roles of each microbial type and their
+interactions within the bacterial community. In particular, the
+identification of sulfide sources-which gives BBD its virulent
+factor-would bring clarity to how the disease develops and which
+microbes drive it (Sato et al., 2017).</p>
 </div>
-<div id="results" class="section level2">
-<h2>Results</h2>
-</div>
-<div id="discussion" class="section level2">
-<h2>Discussion</h2>
+<div id="results-discussion" class="section level2">
+<h2>Results &amp; Discussion</h2>
+<p>The metagenome assembly consisted of 7,997 contigs, with a total
+assembly length of about 66.71 megabase pairs. The assembly yielded a
+result of 12,952 bp for N50, indicating high fragmention as 50% assembly
+length is approximately 33.36 million bp. As a result, the assembled
+sequence is distributed across many shorter contigs. The results from
+CheckM identifies 64 genome bins alongside a separately recovered
+contig_104 bin. Of these bins, it was found that only 3 had a
+completeness over 50%. They were contig_104, metabat.24, and metabat.23
+with 97.62%, 70.52%, and 59.96% completeness respectively. Additionally,
+all bins demonstrated a relatively low level of contamination with &lt;
+2%. Given the assessment of the metagenome assembly, it demonstrates
+relatively good bin purity, is limited in terms of low genome recovery
+and high fragmentation.</p>
+<p>With GTDB-Tk, the top 5 largest components of the assembly were
+contig_104, metabat.24, metabat.8, metabat.23, and metabat.16. These
+corresponded to Bacteroidota and Cyanobacteria. Despite metabat.8 being
+the 3rd largest in bin length, it was not included in the GTDB-Tk and
+Prokka analyses due to it having &lt;15% completeness.</p>
+<p>Prokka was used to identify and annotate protein-coding genes for 14
+analysed bins. A total of 19,216 protein-coding genes were identified
+with 4,986 (25.95%) of these genes being assigned an EC number. These
+annotations were then used by minpath to infer metabolic pathways within
+the BBD microbial community. Two pathways of interest were
+photosynthesis light reactions (PWY-101) and the superpathway of
+tetrathionate reduction (PWY-5360) and minpath was used to identify the
+potential metabolic pathways. For the photosynthesis light reaction
+pathways, 5 bins were listed but only metabat.24 had a complete pathway.
+The tetrathionate reduction pathway was only detected in metabat.31 and
+had 1 of 3 asssociated gene families, so minpath didn’t retain it as a
+predicted pathway.</p>
+<p>The results show similarities to a study conducted Sato et
+al. (2017), with the dominant bacterial groups being Cyanobacteria and
+Bacteroidota. Both metabat.24 and metabat.16, which correspond to the
+photosynthetic cyanobacterium Roseofilum reptotaenium_A, were
+succesfully reconstructed in our assembly. However, they had lower
+completeness compared to Sato et al. (99.33%). On the other hand,
+contig_104 which was correlated with Bacteroidota had a similar
+completeness to what was found in their study. While genome recovery
+differed across bacterial groups, the identification of these major
+bacterial groups across both studies reinforces their importance as key
+members of the BBD microbial community. While metagenome assembly
+evidence reinforces Roseofilum reptotaenium_A as a key contributor to
+the photosynthesis pathway, a further examination of the
+sulfate-reduction pathway is needed to identify which bins are
+associated with sulfide production.</p>
 </div>
 <div id="processing-log" class="section level2">
 <h2>Processing log</h2>
@@ -1590,7 +1647,7 @@ for this step were run in <code>checkm/</code>.</p>
 <p><strong>Changing working directory</strong></p>
 <pre class="bash"><code>pwd #Checking current directory
 cd .. #Moving up a folder
-cd checkm #Setting working directory to metabat folder.
+cd checkm #Setting working directory to checkm folder.
 pwd #Checking working directory changes</code></pre>
 <p><strong>Finding the largest contig</strong></p>
 <pre class="bash"><code>cat ../flye/bbd/assembly.fasta | bioawk -c fastx &#39;{print length($seq),$name}&#39; | sort -n</code></pre>
@@ -1641,7 +1698,7 @@ Commands for this step were run in <code>gtdbtk/</code>.</p>
 <p><strong>Changing working directory</strong></p>
 <pre class="bash"><code>pwd #Checking current directory
 cd .. #Moving up a folder
-cd gtdbtk #Setting working directory to metabat folder.
+cd gtdbtk #Setting working directory to gtdbtk folder.
 pwd #Checking working directory changes</code></pre>
 <p><strong>Getting the while loop working</strong> A programming
 structure that will repeatedly execute a set of commands as long as a
@@ -1689,7 +1746,7 @@ Commands for this step were run in <code>prokka/</code>.</p>
 <p><strong>Changing working directory</strong></p>
 <pre class="bash"><code>pwd #Checking current directory
 cd .. #Moving up a folder
-cd gtdbtk #Setting working directory to metabat folder.
+cd prokka #Setting working directory to prokka folder.
 pwd #Checking working directory changes</code></pre>
 <p><strong>Testing prokka for a single bin</strong></p>
 <pre class="bash"><code>#Viewing list of bins
@@ -1728,6 +1785,75 @@ bash chunk. R chunks run from the top of the repository.
 -->
 <p>Metabolic pathways inferred from the Prokka annotations with MinPath.
 Commands for this step were run in <code>minpath/</code>.</p>
+<p><strong>Changing working directory</strong></p>
+<pre class="bash"><code>pwd #Checking current directory
+cd .. #Moving up a folder
+cd minpath #Setting working directory to minpath folder.
+pwd #Checking working directory changes</code></pre>
+<p><strong>Inspecting the TSV file for inputs for minpath</strong></p>
+<pre class="bash"><code>head ../prokka/metabat.3/metabat.3.tsv</code></pre>
+<p><strong>Preparing the TSV file as a minpath input</strong></p>
+<pre class="bash"><code>#We need the unique ID for each gene (column 1) and its EC number (column 5).
+head ../prokka/metabat.3/metabat.3.tsv | awk -F &#39;\t&#39; &#39;{print $1,$5}&#39;
+#&quot;-F &#39;\t&#39;&quot; tells awk that our input is tab separated
+
+#Filtering out genes without an EC number
+head ../prokka/metabat.3/metabat.3.tsv | awk -F &#39;\t&#39; &#39;$5{print $1,$5}&#39;
+
+#Tab separated formatting and header line removal
+head ../prokka/metabat.3/metabat.3.tsv | awk -F &#39;\t&#39; &#39;$5{OFS=&quot;\t&quot;;print $1,$5}&#39; | grep -v &#39;^locus&#39;
+
+#Switch from first 10 lines to include all genes
+cat ../prokka/metabat.3/metabat.3.tsv | awk -F &#39;\t&#39; &#39;$5{OFS=&quot;\t&quot;;print $1,$5}&#39; | grep -v &#39;^locus&#39;</code></pre>
+<p><strong>Running minpath</strong></p>
+<pre class="bash"><code>minpath -ec metabat.3.ec -report metabat.3.ec.report -details metabat.3.ec.details
+
+#Viewing output
+head metabat.3.ec.report </code></pre>
+<p><strong>Preparing minpath inputs for all bins</strong></p>
+<pre class="bash"><code>while read bin;do 
+  cat ../prokka/$bin/${bin}.tsv | awk -F &#39;\t&#39; &#39;$5{printf(&quot;%s\t%s\n&quot;, $1,$5)}&#39; | grep -v &#39;^locus&#39; &gt; ${bin}.ec 
+done &lt; ../checkm/bbd_topbins.txt</code></pre>
+<p><strong>Running minpath for all bins</strong></p>
+<pre class="bash"><code>while read bin;do 
+  minpath -ec ${bin}.ec -report ${bin}.ec.report -details ${bin}.ec.details
+done &lt; ../checkm/bbd_topbins.txt</code></pre>
+<p><strong>Searching for two pathways</strong></p>
+<pre class="bash"><code>#photosynthesis light reactions (PWY-101)
+grep &#39;PWY-101&#39; *.ec.report #Searching for the pathway across all bins
+
+  #contig_104, metabat 13,16,23,24.
+
+#Cross referencing with gtdbtk
+grep &#39;contig_104&#39; ../gtdbtk/gtdbtk.bac120.summary.tsv
+grep &#39;metabat.13&#39; ../gtdbtk/gtdbtk.bac120.summary.tsv
+grep &#39;metabat.16&#39; ../gtdbtk/gtdbtk.bac120.summary.tsv
+grep &#39;metabat.23&#39; ../gtdbtk/gtdbtk.bac120.summary.tsv
+grep &#39;metabat.24&#39; ../gtdbtk/gtdbtk.bac120.summary.tsv
+
+#Questions:
+#How many bins contain at least one gene from this pathway?
+  #5 bins
+#Which bin has all of the genes (ie a complete pathway)?
+  #metabat.24 as it PWY-101 requires the presence of 4 gene families (fam0) and     this bin has 4 (fam-found) meaning its complete.
+#For which bins does minpath keep the pathway (minpath 1)?
+  #metabat 13, 16, and 24
+
+
+#superpathway of tetrathionate reduction (PWY-5360)
+grep &#39;PWY-5360&#39; *.ec.report
+
+#Returns
+  #metabat.31
+grep &#39;metabat.31&#39; ../gtdbtk/gtdbtk.bac120.summary.tsv
+
+#Questions:
+#How many bins contain the pathway PWY-5360?
+  #One bin
+#What order (in a taxonomic sense) do these bins belong to? Are they in the same family?
+  #d__Bacteria;p__Campylobacterota;c__Campylobacteria;o__Campylobacterales;f__Arco   bacteraceae;g__Halarcobacter;s__. This tells us that the Order: Campylobacterales, Family: Arcobacteraceae, Genus: Halarcobacter. Only 1 bin contains PWY-5360, unable to compare.
+#How strong is the evidence that these bins really have this pathway? Look at the fam-found and minpath columns.
+  #For this bin, fam0 = 3, fam-found = 1, minpath = 0 (not retained). Weak evidence as it only contains one of three genes associated with tetrathionate reduction.</code></pre>
 <p>minpath <em>.ec.report “</em>” means anything that ends in .ec.report
 minpath 0 = not necessary to explain pathway. ‘PWY-101’ Relates to
 Photosynthetic pathway. Crossreference with checkm and gtdbtk</p>
